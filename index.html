@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eventos de Junho de 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Reset & Base ───────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --azul:       #1a4fa3;
+      --azul-claro: #4b8fd4;
+      --verde:      #2ca87f;
+      --verde-claro:#5dd6a0;
+      --amarelo:    #f5c518;
+      --laranja:    #f08030;
+      --rosa:       #e8407a;
+      --roxo:       #9b3fce;
+      --roxo-claro: #c47ef5;
+      --vermelho:   #e03535;
+      --branco:     #ffffff;
+      --off-white:  #f7f4ef;
+      --cinza:      #555;
+      --fonte-titulo: 'Fredoka One', cursive;
+      --fonte-corpo:  'Nunito', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--fonte-corpo);
+      background-color: var(--off-white);
+      color: #222;
+      overflow-x: hidden;
+    }
+
+    /* ── Confetti Strip ─────────────────────────────────────── */
+    .confetti-strip {
+      height: 8px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--azul) 0px, var(--azul) 40px,
+        var(--verde) 40px, var(--verde) 80px,
+        var(--amarelo) 80px, var(--amarelo) 120px,
+        var(--laranja) 120px, var(--laranja) 160px,
+        var(--rosa) 160px, var(--rosa) 200px,
+        var(--roxo) 200px, var(--roxo) 240px,
+        var(--vermelho) 240px, var(--vermelho) 280px
+      );
+    }
+
+    /* ── Hero ───────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 420px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 48px;
+      background: linear-gradient(160deg, var(--azul) 0%, #0e2d63 100%);
+    }
+
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      opacity: 0.38;
+      pointer-events: none;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 20%, rgba(10,25,70,0.82) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 24px;
+      animation: fadeUp 0.9s ease both;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--amarelo);
+      color: #111;
+      font-family: var(--fonte-corpo);
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: var(--fonte-titulo);
+      font-size: clamp(2.2rem, 6vw, 4.4rem);
+      font-weight: 900;
+      color: var(--branco);
+      line-height: 1.1;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.5);
+      max-width: 780px;
+    }
+
+    .hero h1 span {
+      color: var(--amarelo);
+    }
+
+    .hero-sub {
+      margin-top: 14px;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.78);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Section titles ─────────────────────────────────────── */
+    .section-title {
+      font-family: var(--fonte-titulo);
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .section-divider {
+      display: block;
+      width: 64px;
+      height: 5px;
+      border-radius: 99px;
+      margin: 0 auto 36px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--cinza);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 40px;
+    }
+
+    /* ── Events Grid ────────────────────────────────────────── */
+    .events-section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 72px 24px 40px;
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    /* ── Card ───────────────────────────────────────────────── */
+    .card {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 6px 28px rgba(0,0,0,0.10);
+      background: var(--branco);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.15);
+    }
+
+    .card-top {
+      padding: 22px 22px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .card-icon {
+      font-size: 2.4rem;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .card-date-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--branco);
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 7px;
+    }
+
+    .card-title {
+      font-family: var(--fonte-titulo);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #111;
+    }
+
+    .card-body {
+      padding: 0 22px 22px;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--cinza);
+      line-height: 1.6;
+      font-weight: 600;
+    }
+
+    .card-accent {
+      height: 5px;
+      width: 100%;
+    }
+
+    /* individual card colors */
+    .card--corpus    { --c: var(--azul);     --cl: #dbeafe; }
+    .card--ambiente  { --c: var(--verde);    --cl: #d1fae5; }
+    .card--copa      { --c: var(--verde);    --cl: #bbf7d0; }
+    .card--namorados { --c: var(--rosa);     --cl: #fce7f3; }
+    .card--santoantonio { --c: var(--laranja); --cl: #fef3c7; }
+    .card--inverno   { --c: var(--azul-claro); --cl: #e0f2fe; }
+    .card--saojao    { --c: var(--amarelo);  --cl: #fef9c3; }
+    .card--orgulho   { --c: var(--roxo);     --cl: #f3e8ff; }
+
+    .card-accent    { background: var(--c); }
+    .card-date-tag  { background: var(--c); }
+
+    /* ── Calendar ───────────────────────────────────────────── */
+    .calendar-section {
+      background: linear-gradient(135deg, #0e1f4e 0%, #1a4fa3 100%);
+      padding: 72px 24px 80px;
+    }
+
+    .calendar-section .section-title { color: var(--branco); }
+    .calendar-section .section-sub   { color: rgba(255,255,255,0.65); }
+    .calendar-section .section-divider { background: var(--amarelo); }
+
+    .calendar-wrap {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .calendar-header {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .cal-weekday {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amarelo);
+      padding: 8px 4px;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .cal-day {
+      background: rgba(255,255,255,0.08);
+      border-radius: 12px;
+      min-height: 72px;
+      padding: 8px 8px 6px;
+      position: relative;
+      transition: background 0.2s;
+    }
+
+    .cal-day:hover { background: rgba(255,255,255,0.14); }
+
+    .cal-day.empty {
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .cal-day-num {
+      font-size: 1rem;
+      font-weight: 800;
+      color: rgba(255,255,255,0.9);
+      line-height: 1;
+    }
+
+    .cal-day.has-event {
+      background: rgba(255,255,255,0.15);
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.22);
+    }
+
+    .cal-day.has-event .cal-day-num {
+      color: var(--amarelo);
+    }
+
+    .cal-event-dot {
+      display: block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .cal-event-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.25;
+      margin-top: 3px;
+      word-break: break-word;
+    }
+
+    /* dot colors */
+    .dot--azul   { background: var(--azul-claro); }
+    .dot--verde  { background: var(--verde-claro); }
+    .dot--copa   { background: #4ade80; }
+    .dot--rosa   { background: var(--rosa); }
+    .dot--laranja{ background: var(--laranja); }
+    .dot--ciano  { background: #7dd3fc; }
+    .dot--amarelo{ background: var(--amarelo); }
+    .dot--arco   { background: linear-gradient(90deg,#f43f5e,#a855f7,#3b82f6,#22c55e,#eab308); }
+
+    /* ── Legend ─────────────────────────────────────────────── */
+    .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+      justify-content: center;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 999px;
+      padding: 5px 14px 5px 9px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .legend-text {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.88);
+    }
+
+    /* ── Footer ─────────────────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      background: #0e1226;
+      color: rgba(255,255,255,0.45);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    footer span { color: var(--amarelo); }
+
+    /* ── Animations ─────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      animation: fadeUp 0.6s ease both;
+    }
+    .card:nth-child(1) { animation-delay: 0.05s; }
+    .card:nth-child(2) { animation-delay: 0.12s; }
+    .card:nth-child(3) { animation-delay: 0.19s; }
+    .card:nth-child(4) { animation-delay: 0.26s; }
+    .card:nth-child(5) { animation-delay: 0.33s; }
+    .card:nth-child(6) { animation-delay: 0.40s; }
+    .card:nth-child(7) { animation-delay: 0.47s; }
+    .card:nth-child(8) { animation-delay: 0.54s; }
+
+    /* ── Responsive ─────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .hero { min-height: 320px; padding-bottom: 36px; }
+
+      .cal-day { min-height: 54px; padding: 6px 4px; border-radius: 8px; }
+      .cal-day-num { font-size: 0.85rem; }
+      .cal-event-label { font-size: 0.5rem; }
+      .cal-event-dot { width: 5px; height: 5px; margin-top: 3px; }
+      .cal-weekday { font-size: 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- confetti top bar -->
+  <div class="confetti-strip"></div>
+
+  <!-- ─── HERO ──────────────────────────────────────────────── -->
+  <section class="hero">
+    <img
+      class="hero-img"
+      src="eventos-junho-2026.png"
+      alt="Capa de Junho de 2026"
+    />
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Eventos de <span>Junho</span> de 2026</h1>
+      <p class="hero-sub">Datas comemorativas, feriados e celebrações do mês mais junino do ano 🎉</p>
+    </div>
+  </section>
+
+  <!-- ─── CARDS ─────────────────────────────────────────────── -->
+  <section class="events-section">
+    <h2 class="section-title">🗓️ Eventos do Mês</h2>
+    <div class="section-divider" style="background: var(--laranja);"></div>
+    <p class="section-sub">Clique nos cards para conhecer cada data especial</p>
+
+    <div class="events-grid">
+
+      <!-- 04/06 Corpus Christi -->
+      <article class="card card--corpus">
+        <div class="card-accent"></div>
+        <div class="card-top">
+          <div class="card-icon">✝️</div>
+          <div>
+            <span class="card-date-tag">04 de Junho</span>
+            <h3 class="card-title">Corpus Christi</h3>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">Ponto facultativo nacional. Data religiosa do calendário católico que celebra a Eucaristia com procissões e tapetes coloridos pelas ruas do Brasil.</p>
+        </div>
+      </article>
+
+      <!-- 05/06 Meio Ambiente -->
+      <article class="card card--ambiente">
+        <div class="card-accent"></div>
+        <div class="card-top">
+          <div class="card-icon">🌿</div>
+          <div>
+            <span class="card-date-tag">05 de Junho</span>
+            <h3 class="card-title">Dia Mundial do Meio Ambiente</h3>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">Data da ONU dedicada à conscientização ambiental. Marca o início da Semana Nacional do Meio Ambiente, com ações de sustentabilidade e educação ecológica.</p>
+        </div>
+      </article>
+
+      <!-- 11/06 Copa do Mundo -->
+      <article class="card card--copa">
+        <div class="card-accent"></div>
+        <div class="card-top">
+          <div class="card-icon">⚽</div>
+          <div>
+            <span class="card-date-tag">11 de Junho</span>
+            <h3 class="card-title">Início da Copa do Mundo 2026</h3>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">Abertura oficial do maior torneio de futebol do planeta! A Copa do Mundo de 2026 é realizada conjuntamente no Brasil, EUA, Canadá e México.</p>
+        </div>
+      </article>
+
+      <!-- 12/06 Namorados -->
+      <article class="card card--namorados">
+        <div class="card-accent"></div>
+        <div class="card-top">
+          <div class="card-icon">💕</div>
+          <div>
+            <span class="card-date-tag">12 de Junho</span>
+            <h3 class="card-title">Dia dos Namorados</h3>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">Celebração do amor romântico no Brasil. A data, escolhida na véspera de Santo Antônio — o "santo casamenteiro" — é uma das mais aguardadas pelos casais.</p>
+        </div>
+      </article>
+
+      <!-- 13/06 Santo Antônio -->
+      <article class="card card--santoantonio">
+        <div class="card-accent"></div>
+        <div class="card-top">
+          <div class="card-icon">🎉</div>
+          <div>
+            <span class="card-date-tag">13 de Junho</span>
+            <h3 class="card-title">Dia de Santo Antônio</h3>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">Santo padroeiro dos namorados e dos noivos marca o início oficial das festas juninas. Neste dia também acontece o jogo Brasil x Marrocos na Copa do Mundo 2026! 🇧🇷⚽🇲🇦</p>
+        </div>
+      </article>
+
+      <!-- 21/06 Inverno -->
+      <article class="card card--inverno">
+        <div class="card-accent"></div>
+        <div class="card-top">
+          <div class="card-icon">❄️</div>
+          <div>
+            <span class="card-date-tag">21 de Junho</span>
+            <h3 class="card-title">Início do Inverno</h3>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">Solstício de Inverno às 05h24 (horário de Brasília). É o dia mais curto do ano no Hemisfério Sul, marcando oficialmente a estação mais fria.</p>
+        </div>
+      </article>
+
+      <!-- 24/06 São João -->
+      <article class="card card--saojao">
+        <div class="card-accent"></div>
+        <div class="card-top">
+          <div class="card-icon">🎆</div>
+          <div>
+            <span class="card-date-tag">24 de Junho</span>
+            <h3 class="card-title">Dia de São João</h3>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">Auge das celebrações juninas! Forró, quadrilha, fogueiras, balões e muita comida típica. Uma das festas populares mais vibrantes e tradicionais da cultura brasileira.</p>
+        </div>
+      </article>
+
+      <!-- 28/06 Orgulho LGBTQIA+ -->
+      <article class="card card--orgulho">
+        <div class="card-accent"></div>
+        <div class="card-top">
+          <div class="card-icon">🏳️‍🌈</div>
+          <div>
+            <span class="card-date-tag">28 de Junho</span>
+            <h3 class="card-title">Dia do Orgulho LGBTQIA+</h3>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">Data histórica que homenageia a Revolta de Stonewall (1969). Junho é o Mês do Orgulho, marcado por paradas, festividades e pela defesa dos direitos humanos.</p>
+        </div>
+      </article>
+
+    </div><!-- /.events-grid -->
+  </section>
+
+  <!-- ─── CALENDAR ──────────────────────────────────────────── -->
+  <section class="calendar-section">
+    <h2 class="section-title">📆 Calendário de Junho 2026</h2>
+    <div class="section-divider"></div>
+    <p class="section-sub">Visualize todas as datas e eventos do mês em um só lugar</p>
+
+    <div class="calendar-wrap">
+
+      <!-- weekday headers -->
+      <div class="calendar-header">
+        <div class="cal-weekday">Dom</div>
+        <div class="cal-weekday">Seg</div>
+        <div class="cal-weekday">Ter</div>
+        <div class="cal-weekday">Qua</div>
+        <div class="cal-weekday">Qui</div>
+        <div class="cal-weekday">Sex</div>
+        <div class="cal-weekday">Sáb</div>
+      </div>
+
+      <!-- grid: junho 2026 começa na segunda-feira (col 2) -->
+      <div class="calendar-grid">
+
+        <!-- offset: 1 empty cell (domingo vazio) -->
+        <div class="cal-day empty"></div>
+
+        <!-- 1 Mon -->
+        <div class="cal-day"><span class="cal-day-num">1</span></div>
+        <!-- 2 Tue -->
+        <div class="cal-day"><span class="cal-day-num">2</span></div>
+        <!-- 3 Wed -->
+        <div class="cal-day"><span class="cal-day-num">3</span></div>
+        <!-- 4 Thu — Corpus Christi -->
+        <div class="cal-day has-event">
+          <span class="cal-day-num">4</span>
+          <span class="cal-event-dot dot--azul"></span>
+          <span class="cal-event-label">Corpus Christi</span>
+        </div>
+        <!-- 5 Fri — Meio Ambiente -->
+        <div class="cal-day has-event">
+          <span class="cal-day-num">5</span>
+          <span class="cal-event-dot dot--verde"></span>
+          <span class="cal-event-label">🌿 Meio Ambiente</span>
+        </div>
+        <!-- 6 Sat -->
+        <div class="cal-day"><span class="cal-day-num">6</span></div>
+
+        <!-- row 2 -->
+        <!-- 7 Sun -->
+        <div class="cal-day"><span class="cal-day-num">7</span></div>
+        <!-- 8 Mon -->
+        <div class="cal-day"><span class="cal-day-num">8</span></div>
+        <!-- 9 Tue -->
+        <div class="cal-day"><span class="cal-day-num">9</span></div>
+        <!-- 10 Wed -->
+        <div class="cal-day"><span class="cal-day-num">10</span></div>
+        <!-- 11 Thu — Copa -->
+        <div class="cal-day has-event">
+          <span class="cal-day-num">11</span>
+          <span class="cal-event-dot dot--copa"></span>
+          <span class="cal-event-label">⚽ Copa 2026</span>
+        </div>
+        <!-- 12 Fri — Namorados -->
+        <div class="cal-day has-event">
+          <span class="cal-day-num">12</span>
+          <span class="cal-event-dot dot--rosa"></span>
+          <span class="cal-event-label">💕 Namorados</span>
+        </div>
+        <!-- 13 Sat — Santo Antônio -->
+        <div class="cal-day has-event">
+          <span class="cal-day-num">13</span>
+          <span class="cal-event-dot dot--laranja"></span>
+          <span class="cal-event-label">🎉 Sto Antônio</span>
+        </div>
+
+        <!-- row 3 -->
+        <!-- 14 Sun -->
+        <div class="cal-day"><span class="cal-day-num">14</span></div>
+        <!-- 15 Mon -->
+        <div class="cal-day"><span class="cal-day-num">15</span></div>
+        <!-- 16 Tue -->
+        <div class="cal-day"><span class="cal-day-num">16</span></div>
+        <!-- 17 Wed -->
+        <div class="cal-day"><span class="cal-day-num">17</span></div>
+        <!-- 18 Thu -->
+        <div class="cal-day"><span class="cal-day-num">18</span></div>
+        <!-- 19 Fri -->
+        <div class="cal-day"><span class="cal-day-num">19</span></div>
+        <!-- 20 Sat -->
+        <div class="cal-day"><span class="cal-day-num">20</span></div>
+
+        <!-- row 4 -->
+        <!-- 21 Sun — Inverno -->
+        <div class="cal-day has-event">
+          <span class="cal-day-num">21</span>
+          <span class="cal-event-dot dot--ciano"></span>
+          <span class="cal-event-label">❄️ Inverno</span>
+        </div>
+        <!-- 22 Mon -->
+        <div class="cal-day"><span class="cal-day-num">22</span></div>
+        <!-- 23 Tue -->
+        <div class="cal-day"><span class="cal-day-num">23</span></div>
+        <!-- 24 Wed — São João -->
+        <div class="cal-day has-event">
+          <span class="cal-day-num">24</span>
+          <span class="cal-event-dot dot--amarelo"></span>
+          <span class="cal-event-label">🎆 São João</span>
+        </div>
+        <!-- 25 Thu -->
+        <div class="cal-day"><span class="cal-day-num">25</span></div>
+        <!-- 26 Fri -->
+        <div class="cal-day"><span class="cal-day-num">26</span></div>
+        <!-- 27 Sat -->
+        <div class="cal-day"><span class="cal-day-num">27</span></div>
+
+        <!-- row 5 -->
+        <!-- 28 Sun — Orgulho -->
+        <div class="cal-day has-event">
+          <span class="cal-day-num">28</span>
+          <span class="cal-event-dot dot--arco" style="background: linear-gradient(90deg,#f43f5e,#a855f7,#3b82f6,#22c55e);"></span>
+          <span class="cal-event-label">🏳️‍🌈 Orgulho</span>
+        </div>
+        <!-- 29 Mon -->
+        <div class="cal-day"><span class="cal-day-num">29</span></div>
+        <!-- 30 Tue -->
+        <div class="cal-day"><span class="cal-day-num">30</span></div>
+
+        <!-- fill remaining 4 cells to complete row -->
+        <div class="cal-day empty"></div>
+        <div class="cal-day empty"></div>
+        <div class="cal-day empty"></div>
+        <div class="cal-day empty"></div>
+
+      </div><!-- /.calendar-grid -->
+
+      <!-- Legend -->
+      <div class="cal-legend">
+        <div class="legend-item">
+          <div class="legend-dot" style="background: var(--azul-claro);"></div>
+          <span class="legend-text">Corpus Christi</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background: var(--verde-claro);"></div>
+          <span class="legend-text">Meio Ambiente</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background: #4ade80;"></div>
+          <span class="legend-text">Copa do Mundo</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background: var(--rosa);"></div>
+          <span class="legend-text">Dia dos Namorados</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background: var(--laranja);"></div>
+          <span class="legend-text">Santo Antônio</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background: #7dd3fc;"></div>
+          <span class="legend-text">Início do Inverno</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background: var(--amarelo);"></div>
+          <span class="legend-text">Dia de São João</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background: linear-gradient(90deg,#f43f5e,#a855f7,#3b82f6,#22c55e);"></div>
+          <span class="legend-text">Orgulho LGBTQIA+</span>
+        </div>
+      </div>
+
+    </div><!-- /.calendar-wrap -->
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────────────────────── -->
+  <footer>
+    <p>Feito por <span>Jéssica a professora linda</span> ❤️❤️❤️</p>
+  </footer>
+
+  <!-- confetti bottom bar -->
+  <div class="confetti-strip"></div>
+
+</body>
+</html>
