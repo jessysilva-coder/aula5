@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestão de Projetos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --purple-50:  #f3f0ff;
+  --purple-100: #e9e4ff;
+  --purple-200: #d4caff;
+  --purple-400: #9d86f5;
+  --purple-500: #7c5ce0;
+  --purple-600: #6241c8;
+  --purple-700: #4a2fa8;
+  --purple-900: #1e1340;
+
+  --green-50:  #edfaf3;
+  --green-100: #d0f5e2;
+  --green-400: #34c97a;
+  --green-500: #22b864;
+  --green-600: #178f4e;
+
+  --gray-50:  #f8f7fc;
+  --gray-100: #f0eef9;
+  --gray-200: #e2dfef;
+  --gray-300: #c8c4db;
+  --gray-400: #9e99b5;
+  --gray-500: #6e6888;
+  --gray-700: #3a3652;
+  --gray-900: #1a1730;
+
+  --amber-100: #fff3d6;
+  --amber-500: #f59e0b;
+  --amber-700: #92600a;
+
+  --red-100: #fde8e8;
+  --red-500: #ef4444;
+  --red-700: #9b1c1c;
+
+  --blue-100: #dbeafe;
+  --blue-500: #3b82f6;
+  --blue-700: #1e40af;
+
+  --bg:        #f6f4fc;
+  --surface:   #ffffff;
+  --surface-2: #f0edf9;
+  --border:    #e2dfef;
+  --border-md: #c8c4db;
+
+  --text-primary:   #1a1730;
+  --text-secondary: #6e6888;
+  --text-muted:     #9e99b5;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --shadow-sm: 0 1px 3px rgba(98,65,200,0.07), 0 1px 2px rgba(98,65,200,0.04);
+  --shadow-md: 0 4px 16px rgba(98,65,200,0.10), 0 1px 4px rgba(98,65,200,0.06);
+  --shadow-lg: 0 8px 32px rgba(98,65,200,0.14), 0 2px 8px rgba(98,65,200,0.08);
+
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  --sidebar-w: 240px;
+  --topbar-h:  64px;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── Layout ───────────────────────────────────────────────── */
+.app { display: flex; min-height: 100vh; }
+
+/* ── Sidebar ──────────────────────────────────────────────── */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--purple-900);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 100;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-logo {
+  padding: 24px 20px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.sidebar-logo .logo-mark {
+  width: 36px; height: 36px;
+  background: var(--purple-500);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 10px;
+}
+
+.sidebar-logo .logo-mark svg { width: 20px; height: 20px; fill: white; }
+
+.sidebar-logo h1 {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+
+.sidebar-logo p {
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  margin-top: 2px;
+}
+
+.sidebar-nav { flex: 1; padding: 16px 12px; }
+
+.nav-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.3);
+  text-transform: uppercase;
+  padding: 0 8px;
+  margin-bottom: 6px;
+  margin-top: 16px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: rgba(255,255,255,0.55);
+  font-size: 13px;
+  font-weight: 400;
+  transition: all 0.15s;
+  margin-bottom: 2px;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+}
+
+.nav-item svg { width: 16px; height: 16px; opacity: 0.7; flex-shrink: 0; }
+
+.nav-item:hover { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.85); }
+
+.nav-item.active {
+  background: var(--purple-500);
+  color: #fff;
+  font-weight: 500;
+}
+
+.nav-item.active svg { opacity: 1; }
+
+.sidebar-footer {
+  padding: 16px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.sync-info {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 11px; color: rgba(255,255,255,0.35);
+}
+
+.sync-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--green-400);
+  flex-shrink: 0;
+  animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ── Main content ─────────────────────────────────────────── */
+.main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ── Topbar ───────────────────────────────────────────────── */
+.topbar {
+  height: var(--topbar-h);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.topbar-left h2 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.topbar-left p {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+.btn-primary {
+  background: var(--purple-500);
+  color: white;
+}
+
+.btn-primary:hover { background: var(--purple-600); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost:hover { background: var(--gray-100); color: var(--text-primary); }
+
+.btn-danger {
+  background: var(--red-100);
+  color: var(--red-700);
+  border: 1px solid #fca5a5;
+}
+.btn-danger:hover { background: #fecaca; }
+
+.btn-sm { padding: 5px 10px; font-size: 12px; }
+.btn-sm svg { width: 13px; height: 13px; }
+
+/* ── Page content ─────────────────────────────────────────── */
+.page { padding: 28px; display: none; animation: fadeIn 0.25s ease; }
+.page.active { display: block; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── KPI Cards ────────────────────────────────────────────── */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+
+.kpi-card:hover { box-shadow: var(--shadow-md); }
+
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+
+.kpi-card.purple::before { background: var(--purple-500); }
+.kpi-card.green::before  { background: var(--green-500); }
+.kpi-card.amber::before  { background: var(--amber-500); }
+.kpi-card.red::before    { background: var(--red-500); }
+.kpi-card.blue::before   { background: var(--blue-500); }
+
+.kpi-icon {
+  width: 36px; height: 36px;
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 12px;
+}
+
+.kpi-icon svg { width: 18px; height: 18px; }
+
+.kpi-card.purple .kpi-icon { background: var(--purple-100); }
+.kpi-card.purple .kpi-icon svg { color: var(--purple-600); }
+.kpi-card.green .kpi-icon  { background: var(--green-100); }
+.kpi-card.green .kpi-icon svg  { color: var(--green-600); }
+.kpi-card.amber .kpi-icon  { background: var(--amber-100); }
+.kpi-card.amber .kpi-icon svg  { color: var(--amber-700); }
+.kpi-card.red .kpi-icon    { background: var(--red-100); }
+.kpi-card.red .kpi-icon svg    { color: var(--red-700); }
+.kpi-card.blue .kpi-icon   { background: var(--blue-100); }
+.kpi-card.blue .kpi-icon svg   { color: var(--blue-700); }
+
+.kpi-value {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.kpi-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* ── Priority breakdown ───────────────────────────────────── */
+.priority-mini-grid {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.prio-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.prio-alta   { background: var(--red-100);   color: var(--red-700); }
+.prio-media  { background: var(--amber-100); color: var(--amber-700); }
+.prio-baixa  { background: var(--green-100); color: var(--green-600); }
+
+/* ── Filters bar ──────────────────────────────────────────── */
+.filters-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 140px;
+}
+
+.filter-group label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.filter-select, .filter-input {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background: var(--bg);
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s;
+  min-width: 0;
+}
+
+.filter-select:focus, .filter-input:focus {
+  border-color: var(--purple-400);
+  background: white;
+}
+
+.filters-actions { display: flex; gap: 8px; align-items: center; }
+
+.filter-count {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ── Table ────────────────────────────────────────────────── */
+.table-wrapper {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.table-header {
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.table-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead th {
+  background: var(--gray-50);
+  padding: 10px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+tbody tr {
+  transition: background 0.12s;
+  border-bottom: 1px solid var(--border);
+}
+
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: var(--purple-50); }
+
+tbody td {
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.td-project { max-width: 200px; }
+
+.project-name {
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.project-id {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 1px;
+  font-family: monospace;
+}
+
+.responsible-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.avatar {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--purple-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--purple-700);
+  flex-shrink: 0;
+}
+
+/* ── Status badges ────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.badge-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+.badge-nao-iniciado { background: var(--gray-100); color: var(--gray-700); }
+.badge-nao-iniciado .badge-dot { background: var(--gray-400); }
+
+.badge-em-andamento { background: var(--blue-100); color: var(--blue-700); }
+.badge-em-andamento .badge-dot { background: var(--blue-500); }
+
+.badge-em-revisao { background: var(--amber-100); color: var(--amber-700); }
+.badge-em-revisao .badge-dot { background: var(--amber-500); }
+
+.badge-concluido { background: var(--green-100); color: var(--green-600); }
+.badge-concluido .badge-dot { background: var(--green-500); }
+
+.badge-atrasado { background: var(--red-100); color: var(--red-700); }
+.badge-atrasado .badge-dot { background: var(--red-500); animation: pulse-dot 1.5s infinite; }
+
+/* Priority */
+.prio-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 8px; border-radius: 6px;
+  font-size: 11px; font-weight: 600;
+}
+.prio-badge.alta  { background: var(--red-100); color: var(--red-700); }
+.prio-badge.media { background: var(--amber-100); color: var(--amber-700); }
+.prio-badge.baixa { background: var(--green-100); color: var(--green-600); }
+
+/* Date */
+.date-cell { white-space: nowrap; font-size: 12px; }
+.date-overdue { color: var(--red-500); font-weight: 500; }
+
+/* ── Row actions ──────────────────────────────────────────── */
+.row-actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+tbody tr:hover .row-actions { opacity: 1; }
+
+.action-btn {
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: white;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.action-btn svg { width: 13px; height: 13px; }
+.action-btn:hover { border-color: var(--purple-400); color: var(--purple-600); background: var(--purple-50); }
+.action-btn.danger:hover { border-color: var(--red-500); color: var(--red-700); background: var(--red-100); }
+
+/* ── Quick status select ──────────────────────────────────── */
+.status-select {
+  padding: 3px 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 500;
+  font-family: var(--font-body);
+  cursor: pointer;
+  background: transparent;
+  outline: none;
+  transition: all 0.15s;
+}
+
+.status-select:hover {
+  border-color: var(--purple-400);
+  background: var(--purple-50);
+}
+
+/* ── Empty state ──────────────────────────────────────────── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  gap: 12px;
+}
+
+.empty-icon {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--purple-100);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.empty-icon svg { width: 24px; height: 24px; color: var(--purple-500); }
+
+.empty-state h3 {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.empty-state p {
+  font-size: 13px;
+  color: var(--text-muted);
+  max-width: 280px;
+}
+
+/* ── Loading state ────────────────────────────────────────── */
+.loading-row td {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-muted);
+}
+
+.spinner {
+  display: inline-block;
+  width: 18px; height: 18px;
+  border: 2px solid var(--purple-200);
+  border-top-color: var(--purple-500);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Modal ────────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26,23,48,0.55);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
+
+.modal {
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 580px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideUp 0.25s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-header {
+  padding: 22px 24px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.modal-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.modal-close {
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.modal-close:hover { background: var(--gray-100); color: var(--text-primary); }
+.modal-close svg { width: 16px; height: 16px; }
+
+.modal-body { padding: 20px 24px; }
+
+.modal-footer {
+  padding: 16px 24px 22px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  border-top: 1px solid var(--border);
+}
+
+/* ── Form ─────────────────────────────────────────────────── */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-group.full { grid-column: 1 / -1; }
+
+.form-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.form-label span.required { color: var(--red-500); margin-left: 2px; }
+
+.form-input, .form-select, .form-textarea {
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background: var(--bg);
+  outline: none;
+  transition: all 0.15s;
+  width: 100%;
+}
+
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--purple-400);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(124,92,224,0.1);
+}
+
+.form-input.error, .form-select.error {
+  border-color: var(--red-500);
+  box-shadow: 0 0 0 3px rgba(239,68,68,0.08);
+}
+
+.form-textarea { min-height: 80px; resize: vertical; }
+
+.error-msg {
+  font-size: 11px;
+  color: var(--red-500);
+  display: none;
+}
+
+.error-msg.visible { display: block; }
+
+/* ── Toast ────────────────────────────────────────────────── */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--gray-900);
+  color: white;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 400;
+  box-shadow: var(--shadow-lg);
+  animation: slideInToast 0.25s ease;
+  min-width: 240px;
+  max-width: 340px;
+}
+
+@keyframes slideInToast {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.toast svg { width: 16px; height: 16px; flex-shrink: 0; }
+.toast.success { background: #14532d; }
+.toast.error   { background: #7f1d1d; }
+.toast.info    { background: var(--purple-700); }
+
+/* ── Confirm dialog ───────────────────────────────────────── */
+.confirm-modal {
+  max-width: 400px;
+}
+
+.confirm-icon {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--red-100);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 14px;
+}
+
+.confirm-icon svg { width: 22px; height: 22px; color: var(--red-700); }
+
+/* ── Analytics page ───────────────────────────────────────── */
+.analytics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.chart-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+.chart-card h3 {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.bar-chart { display: flex; flex-direction: column; gap: 10px; }
+
+.bar-item { display: flex; flex-direction: column; gap: 4px; }
+
+.bar-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.bar-track {
+  height: 8px;
+  background: var(--gray-100);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.6s ease;
+}
+
+.bar-fill.purple { background: var(--purple-500); }
+.bar-fill.green  { background: var(--green-500); }
+.bar-fill.amber  { background: var(--amber-500); }
+.bar-fill.red    { background: var(--red-500); }
+.bar-fill.blue   { background: var(--blue-500); }
+
+.donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.donut-legend {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.legend-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.legend-left { display: flex; align-items: center; color: var(--text-secondary); }
+.legend-val { font-weight: 600; color: var(--text-primary); }
+
+/* ── Overdue list ─────────────────────────────────────────── */
+.overdue-list { display: flex; flex-direction: column; gap: 8px; }
+
+.overdue-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--red-100);
+  border-radius: var(--radius-sm);
+  gap: 12px;
+}
+
+.overdue-item-left { flex: 1; min-width: 0; }
+.overdue-item-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--red-700);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.overdue-item-resp {
+  font-size: 11px;
+  color: var(--red-500);
+  margin-top: 1px;
+}
+
+.overdue-days {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--red-700);
+  white-space: nowrap;
+}
+
+/* ── Mobile hamburger ─────────────────────────────────────── */
+.hamburger {
+  display: none;
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 300;
+  background: var(--purple-900);
+  border: none;
+  border-radius: var(--radius-sm);
+  width: 40px; height: 40px;
+  align-items: center; justify-content: center;
+  cursor: pointer;
+}
+
+.hamburger svg { width: 20px; height: 20px; color: white; }
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .main { margin-left: 0; }
+
+  .hamburger { display: flex; }
+
+  .topbar { padding-left: 60px; }
+
+  .form-grid { grid-template-columns: 1fr; }
+
+  .analytics-grid { grid-template-columns: 1fr; }
+
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+
+  table { font-size: 12px; }
+
+  thead th:nth-child(4),
+  tbody td:nth-child(4),
+  thead th:nth-child(5),
+  tbody td:nth-child(5) { display: none; }
+}
+
+@media (max-width: 560px) {
+  .page { padding: 16px; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .filters-bar { flex-direction: column; align-items: stretch; }
+  .filter-group { min-width: 0; }
+}
+
+/* ── Overlay for mobile ───────────────────────────────────── */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 99;
+}
+
+.sidebar-overlay.open { display: block; }
+</style>
+</head>
+<body>
+
+<!-- Mobile overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- Mobile hamburger -->
+<button class="hamburger" id="hamburger" onclick="toggleSidebar()" aria-label="Menu">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24"><path d="M9 3H4a1 1 0 00-1 1v5a1 1 0 001 1h5a1 1 0 001-1V4a1 1 0 00-1-1zM20 3h-5a1 1 0 00-1 1v5a1 1 0 001 1h5a1 1 0 001-1V4a1 1 0 00-1-1zM9 14H4a1 1 0 00-1 1v5a1 1 0 001 1h5a1 1 0 001-1v-5a1 1 0 00-1-1zM20 17a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+    </div>
+    <h1>Gestão de Projetos</h1>
+    <p>Painel de controle</p>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-label">Menu</div>
+
+    <button class="nav-item active" onclick="showPage('dashboard', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Dashboard
+    </button>
+
+    <button class="nav-item" onclick="showPage('projetos', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      Projetos
+    </button>
+
+    <button class="nav-item" onclick="showPage('analytics', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Análise
+    </button>
+
+    <div class="nav-label">Ações</div>
+
+    <button class="nav-item" onclick="openModal()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+      Novo Projeto
+    </button>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="sync-info">
+      <span class="sync-dot"></span>
+      <span id="syncStatus">Sincronizado com Google Sheets</span>
+    </div>
+  </div>
+</aside>
+
+<!-- Main content -->
+<div class="main">
+  <header class="topbar">
+    <div class="topbar-left">
+      <h2 id="pageTitle">Dashboard</h2>
+      <p id="pageSubtitle">Visão geral dos projetos</p>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-ghost" onclick="loadData()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+        Atualizar
+      </button>
+      <button class="btn btn-primary" onclick="openModal()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Novo Projeto
+      </button>
+    </div>
+  </header>
+
+  <!-- ── DASHBOARD PAGE ──────────────────────────── -->
+  <div class="page active" id="page-dashboard">
+
+    <div class="kpi-grid" id="kpiGrid">
+      <div class="kpi-card purple">
+        <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg></div>
+        <div class="kpi-value" id="kpi-total">—</div>
+        <div class="kpi-label">Total de projetos</div>
+      </div>
+      <div class="kpi-card blue">
+        <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div class="kpi-value" id="kpi-andamento">—</div>
+        <div class="kpi-label">Em andamento</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="kpi-value" id="kpi-concluidos">—</div>
+        <div class="kpi-label">Concluídos</div>
+      </div>
+      <div class="kpi-card red">
+        <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+        <div class="kpi-value" id="kpi-atrasados">—</div>
+        <div class="kpi-label">Atrasados</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+        <div class="kpi-value" id="kpi-prioridade">—</div>
+        <div class="kpi-label">Alta prioridade</div>
+      </div>
+    </div>
+
+    <!-- Recent projects mini table -->
+    <div class="table-wrapper">
+      <div class="table-header">
+        <span class="table-title">Projetos recentes</span>
+        <button class="btn btn-ghost btn-sm" onclick="showPage('projetos', document.querySelector('.nav-item:nth-child(2)'))">Ver todos</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Projeto</th>
+            <th>Responsável</th>
+            <th>Entrega</th>
+            <th>Status</th>
+            <th>Prioridade</th>
+          </tr>
+        </thead>
+        <tbody id="dashTableBody">
+          <tr class="loading-row"><td colspan="5"><span class="spinner"></span> Carregando...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── PROJETOS PAGE ───────────────────────────── -->
+  <div class="page" id="page-projetos">
+
+    <div class="filters-bar">
+      <div class="filter-group">
+        <label>Status</label>
+        <select class="filter-select" id="filterStatus" onchange="applyFilters()">
+          <option value="">Todos</option>
+          <option>Não iniciado</option>
+          <option>Em andamento</option>
+          <option>Em revisão</option>
+          <option>Concluído</option>
+          <option>Atrasado</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Prioridade</label>
+        <select class="filter-select" id="filterPriority" onchange="applyFilters()">
+          <option value="">Todas</option>
+          <option>Alta</option>
+          <option>Média</option>
+          <option>Baixa</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Responsável</label>
+        <input class="filter-input" id="filterResponsible" placeholder="Buscar..." oninput="applyFilters()">
+      </div>
+      <div class="filters-actions">
+        <span class="filter-count" id="filterCount"></span>
+        <button class="btn btn-ghost btn-sm" onclick="clearFilters()">Limpar</button>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <div class="table-header">
+        <span class="table-title">Lista de projetos</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Projeto</th>
+            <th>Responsável</th>
+            <th>Início</th>
+            <th>Entrega</th>
+            <th>Status</th>
+            <th>Prioridade</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="projetosTableBody">
+          <tr class="loading-row"><td colspan="7"><span class="spinner"></span> Carregando...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── ANALYTICS PAGE ─────────────────────────── -->
+  <div class="page" id="page-analytics">
+
+    <div class="kpi-grid" id="analyticsKpiGrid">
+      <div class="kpi-card purple">
+        <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg></div>
+        <div class="kpi-value" id="a-kpi-total">—</div>
+        <div class="kpi-label">Total</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="kpi-value" id="a-kpi-taxa">—</div>
+        <div class="kpi-label">Taxa de conclusão</div>
+      </div>
+      <div class="kpi-card red">
+        <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+        <div class="kpi-value" id="a-kpi-atrasados">—</div>
+        <div class="kpi-label">Atrasados</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/></svg></div>
+        <div class="kpi-value" id="a-kpi-alta">—</div>
+        <div class="kpi-label">Alta prioridade</div>
+      </div>
+    </div>
+
+    <div class="analytics-grid">
+      <div class="chart-card">
+        <h3>Projetos por status</h3>
+        <div class="bar-chart" id="statusChart"></div>
+      </div>
+      <div class="chart-card">
+        <h3>Projetos por prioridade</h3>
+        <div class="bar-chart" id="priorityChart"></div>
+      </div>
+      <div class="chart-card" style="grid-column: 1 / -1;">
+        <h3>Projetos atrasados</h3>
+        <div class="overdue-list" id="overdueList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL CADASTRO / EDIÇÃO ───────────────────────────── -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="modalTitle">Novo Projeto</div>
+        <div class="modal-subtitle" id="modalSubtitle">Preencha os dados do projeto</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group full">
+          <label class="form-label">Nome do projeto <span class="required">*</span></label>
+          <input class="form-input" id="fNome" placeholder="Ex: Redesign do site institucional">
+          <span class="error-msg" id="err-fNome">Campo obrigatório</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Responsável <span class="required">*</span></label>
+          <input class="form-input" id="fResponsavel" placeholder="Nome do responsável">
+          <span class="error-msg" id="err-fResponsavel">Campo obrigatório</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status <span class="required">*</span></label>
+          <select class="form-select" id="fStatus">
+            <option value="">Selecione...</option>
+            <option>Não iniciado</option>
+            <option>Em andamento</option>
+            <option>Em revisão</option>
+            <option>Concluído</option>
+            <option>Atrasado</option>
+          </select>
+          <span class="error-msg" id="err-fStatus">Campo obrigatório</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Data de início <span class="required">*</span></label>
+          <input class="form-input" id="fInicio" type="date">
+          <span class="error-msg" id="err-fInicio">Campo obrigatório</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Data de entrega <span class="required">*</span></label>
+          <input class="form-input" id="fEntrega" type="date">
+          <span class="error-msg" id="err-fEntrega">Campo obrigatório</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Prioridade <span class="required">*</span></label>
+          <select class="form-select" id="fPrioridade">
+            <option value="">Selecione...</option>
+            <option>Alta</option>
+            <option>Média</option>
+            <option>Baixa</option>
+          </select>
+          <span class="error-msg" id="err-fPrioridade">Campo obrigatório</span>
+        </div>
+        <div class="form-group full">
+          <label class="form-label">Descrição <span style="color:var(--text-muted);font-weight:400">(opcional)</span></label>
+          <textarea class="form-textarea" id="fDescricao" placeholder="Descreva o objetivo, escopo ou observações do projeto..."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-primary" id="btnSalvar" onclick="saveProject()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        Salvar projeto
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── CONFIRM DELETE MODAL ──────────────────────────────── -->
+<div class="modal-overlay" id="confirmOverlay">
+  <div class="modal confirm-modal">
+    <div class="modal-body" style="padding:28px 24px;">
+      <div class="confirm-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+      </div>
+      <div class="modal-title" style="font-size:16px;margin-bottom:8px;">Excluir projeto?</div>
+      <p style="font-size:13px;color:var(--text-secondary);" id="confirmMsg">Esta ação não pode ser desfeita. O projeto será removido permanentemente da planilha.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeConfirm()">Cancelar</button>
+      <button class="btn btn-danger" id="btnConfirmDelete" onclick="confirmDelete()">Excluir</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── TOAST CONTAINER ───────────────────────────────────── -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ══════════════════════════════════════════════════════════
+//  CONFIG
+// ══════════════════════════════════════════════════════════
+const API_URL = "https://script.google.com/macros/s/AKfycbx38Q37SssgMOEYcxljSrotEbP5jdAkc0PMjBgkiZilYO9VCr5EeTY1F1ovdWINGZ1n0g/exec";
+
+// ══════════════════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════════════════
+let allProjects = [];
+let filteredProjects = [];
+let editingId = null;
+let deleteTargetId = null;
+
+// ══════════════════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', loadData);
+
+// ══════════════════════════════════════════════════════════
+//  NAVIGATION
+// ══════════════════════════════════════════════════════════
+const pageTitles = {
+  dashboard: ['Dashboard', 'Visão geral dos projetos'],
+  projetos:  ['Projetos',  'Lista e acompanhamento de projetos'],
+  analytics: ['Análise',   'Indicadores e métricas']
+};
+
+function showPage(id, navEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  if (navEl) navEl.classList.add('active');
+  const [title, sub] = pageTitles[id];
+  document.getElementById('pageTitle').textContent = title;
+  document.getElementById('pageSubtitle').textContent = sub;
+  closeSidebar();
+  if (id === 'analytics') renderAnalytics();
+}
+
+// ══════════════════════════════════════════════════════════
+//  SIDEBAR MOBILE
+// ══════════════════════════════════════════════════════════
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('open');
+}
+
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('open');
+}
+
+// ══════════════════════════════════════════════════════════
+//  API
+// ══════════════════════════════════════════════════════════
+async function api(payload) {
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    body: JSON.stringify(payload)
+  });
+  return res.json();
+}
+
+async function loadData() {
+  setSyncStatus('Sincronizando...');
+  try {
+    const data = await api({ acao: 'listar' });
+    allProjects = data.projetos || [];
+    autoMarkOverdue();
+    applyFilters();
+    renderDashboard();
+    setSyncStatus('Sincronizado com Google Sheets');
+  } catch (e) {
+    setSyncStatus('Erro de conexão');
+    showToast('Erro ao carregar dados. Verifique a conexão.', 'error');
+  }
+}
+
+function setSyncStatus(txt) {
+  document.getElementById('syncStatus').textContent = txt;
+}
+
+// ══════════════════════════════════════════════════════════
+//  AUTO OVERDUE
+// ══════════════════════════════════════════════════════════
+function autoMarkOverdue() {
+  const today = new Date(); today.setHours(0,0,0,0);
+  allProjects.forEach(p => {
+    const entrega = parseDate(p['Data de Entrega']);
+    if (entrega && entrega < today && p['Status'] !== 'Concluído') {
+      p['Status'] = 'Atrasado';
+    }
+  });
+}
+
+function parseDate(str) {
+  if (!str) return null;
+  if (typeof str === 'object' && str instanceof Date) return str;
+  const s = String(str).trim();
+  if (/^\d{2}\/\d{2}\/\d{4}/.test(s)) {
+    const [d, m, y] = s.split('/');
+    return new Date(+y, +m - 1, +d);
+  }
+  if (/^\d{4}-\d{2}-\d{2}/.test(s)) {
+    const [y, m, d] = s.split('-');
+    return new Date(+y, +m - 1, +d);
+  }
+  const d = new Date(s);
+  return isNaN(d) ? null : d;
+}
+
+function formatDate(str) {
+  const d = parseDate(str);
+  if (!d) return '—';
+  return d.toLocaleDateString('pt-BR');
+}
+
+function isOverdue(proj) {
+  const today = new Date(); today.setHours(0,0,0,0);
+  const d = parseDate(proj['Data de Entrega']);
+  return d && d < today && proj['Status'] !== 'Concluído';
+}
+
+function daysOverdue(proj) {
+  const today = new Date(); today.setHours(0,0,0,0);
+  const d = parseDate(proj['Data de Entrega']);
+  if (!d) return 0;
+  return Math.floor((today - d) / 86400000);
+}
+
+// ══════════════════════════════════════════════════════════
+//  STATUS BADGE
+// ══════════════════════════════════════════════════════════
+function statusBadge(status) {
+  const map = {
+    'Não iniciado': 'nao-iniciado',
+    'Em andamento':  'em-andamento',
+    'Em revisão':    'em-revisao',
+    'Concluído':     'concluido',
+    'Atrasado':      'atrasado'
+  };
+  const cls = map[status] || 'nao-iniciado';
+  return `<span class="badge badge-${cls}"><span class="badge-dot"></span>${status}</span>`;
+}
+
+function prioBadge(prio) {
+  const cls = { 'Alta': 'alta', 'Média': 'media', 'Baixa': 'baixa' }[prio] || 'baixa';
+  const icon = { 'Alta': '▲', 'Média': '●', 'Baixa': '▼' }[prio] || '●';
+  return `<span class="prio-badge ${cls}">${icon} ${prio}</span>`;
+}
+
+function initials(name) {
+  return String(name || '').split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase();
+}
+
+// ══════════════════════════════════════════════════════════
+//  DASHBOARD
+// ══════════════════════════════════════════════════════════
+function renderDashboard() {
+  const total      = allProjects.length;
+  const andamento  = allProjects.filter(p => p['Status'] === 'Em andamento').length;
+  const revisao    = allProjects.filter(p => p['Status'] === 'Em revisão').length;
+  const concluidos = allProjects.filter(p => p['Status'] === 'Concluído').length;
+  const atrasados  = allProjects.filter(p => p['Status'] === 'Atrasado').length;
+  const alta       = allProjects.filter(p => p['Prioridade'] === 'Alta').length;
+
+  document.getElementById('kpi-total').textContent     = total;
+  document.getElementById('kpi-andamento').textContent = andamento + revisao;
+  document.getElementById('kpi-concluidos').textContent= concluidos;
+  document.getElementById('kpi-atrasados').textContent = atrasados;
+  document.getElementById('kpi-prioridade').textContent= alta;
+
+  // Dashboard table — top 5
+  const body = document.getElementById('dashTableBody');
+  const top5 = allProjects.slice(0, 5);
+  if (!top5.length) {
+    body.innerHTML = `<tr><td colspan="5"><div class="empty-state">
+      <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+      <h3>Nenhum projeto cadastrado</h3>
+      <p>Clique em "Novo Projeto" para começar.</p>
+    </div></td></tr>`;
+    return;
+  }
+  body.innerHTML = top5.map(p => `
+    <tr>
+      <td class="td-project">
+        <div class="project-name">${esc(p['Nome do Projeto'])}</div>
+        <div class="project-id">${esc(p['ID'])}</div>
+      </td>
+      <td>
+        <div class="responsible-tag">
+          <div class="avatar">${initials(p['Responsável'])}</div>
+          ${esc(p['Responsável'])}
+        </div>
+      </td>
+      <td class="date-cell ${isOverdue(p) ? 'date-overdue' : ''}">${formatDate(p['Data de Entrega'])}</td>
+      <td>${statusBadge(p['Status'])}</td>
+      <td>${prioBadge(p['Prioridade'])}</td>
+    </tr>
+  `).join('');
+}
+
+// ══════════════════════════════════════════════════════════
+//  FILTERS
+// ══════════════════════════════════════════════════════════
+function applyFilters() {
+  const fStatus  = document.getElementById('filterStatus').value;
+  const fPrio    = document.getElementById('filterPriority').value;
+  const fResp    = document.getElementById('filterResponsible').value.toLowerCase();
+
+  filteredProjects = allProjects.filter(p => {
+    if (fStatus && p['Status'] !== fStatus) return false;
+    if (fPrio   && p['Prioridade'] !== fPrio) return false;
+    if (fResp   && !String(p['Responsável'] || '').toLowerCase().includes(fResp)) return false;
+    return true;
+  });
+
+  const countEl = document.getElementById('filterCount');
+  countEl.textContent = filteredProjects.length < allProjects.length
+    ? `${filteredProjects.length} de ${allProjects.length}`
+    : `${allProjects.length} projetos`;
+
+  renderProjetosTable();
+}
+
+function clearFilters() {
+  document.getElementById('filterStatus').value = '';
+  document.getElementById('filterPriority').value = '';
+  document.getElementById('filterResponsible').value = '';
+  applyFilters();
+}
+
+// ══════════════════════════════════════════════════════════
+//  PROJETOS TABLE
+// ══════════════════════════════════════════════════════════
+function renderProjetosTable() {
+  const body = document.getElementById('projetosTableBody');
+  if (!filteredProjects.length) {
+    body.innerHTML = `<tr><td colspan="7"><div class="empty-state">
+      <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+      <h3>Nenhum projeto encontrado</h3>
+      <p>Tente ajustar os filtros ou cadastre um novo projeto.</p>
+    </div></td></tr>`;
+    return;
+  }
+
+  body.innerHTML = filteredProjects.map(p => {
+    const overdue = isOverdue(p);
+    return `
+    <tr>
+      <td class="td-project">
+        <div class="project-name">${esc(p['Nome do Projeto'])}</div>
+        <div class="project-id">${esc(p['ID'])}</div>
+      </td>
+      <td>
+        <div class="responsible-tag">
+          <div class="avatar">${initials(p['Responsável'])}</div>
+          ${esc(p['Responsável'])}
+        </div>
+      </td>
+      <td class="date-cell">${formatDate(p['Data de Início'])}</td>
+      <td class="date-cell ${overdue ? 'date-overdue' : ''}">${formatDate(p['Data de Entrega'])}</td>
+      <td>
+        <select class="status-select" onchange="quickStatus('${esc(p['ID'])}', this.value)" title="Alterar status">
+          ${['Não iniciado','Em andamento','Em revisão','Concluído','Atrasado'].map(s =>
+            `<option ${p['Status'] === s ? 'selected' : ''}>${s}</option>`
+          ).join('')}
+        </select>
+      </td>
+      <td>${prioBadge(p['Prioridade'])}</td>
+      <td>
+        <div class="row-actions">
+          <button class="action-btn" onclick="openEdit('${esc(p['ID'])}')" title="Editar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </button>
+          <button class="action-btn danger" onclick="openConfirmDelete('${esc(p['ID'])}')" title="Excluir">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>
+          </button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════════════════════
+//  QUICK STATUS
+// ══════════════════════════════════════════════════════════
+async function quickStatus(id, newStatus) {
+  const proj = allProjects.find(p => p['ID'] === id);
+  if (!proj) return;
+  const old = proj['Status'];
+  proj['Status'] = newStatus;
+
+  try {
+    await api({
+      acao: 'editar',
+      dados: {
+        'ID':              proj['ID'],
+        'Nome do Projeto': proj['Nome do Projeto'],
+        'Responsável':     proj['Responsável'],
+        'Data de Início':  proj['Data de Início'],
+        'Data de Entrega': proj['Data de Entrega'],
+        'Status':          newStatus,
+        'Prioridade':      proj['Prioridade'],
+        'Descrição':       proj['Descrição'] || ''
+      }
+    });
+    showToast('Status atualizado para "' + newStatus + '"', 'success');
+    renderDashboard();
+    applyFilters();
+  } catch {
+    proj['Status'] = old;
+    showToast('Erro ao atualizar status', 'error');
+    applyFilters();
+  }
+}
+
+// ══════════════════════════════════════════════════════════
+//  MODAL — CREATE / EDIT
+// ══════════════════════════════════════════════════════════
+function openModal() {
+  editingId = null;
+  document.getElementById('modalTitle').textContent    = 'Novo Projeto';
+  document.getElementById('modalSubtitle').textContent = 'Preencha os dados do projeto';
+  document.getElementById('btnSalvar').innerHTML = `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><polyline points="20 6 9 17 4 12"/></svg>
+    Salvar projeto`;
+  clearForm();
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function openEdit(id) {
+  const proj = allProjects.find(p => p['ID'] === id);
+  if (!proj) return;
+  editingId = id;
+  document.getElementById('modalTitle').textContent    = 'Editar Projeto';
+  document.getElementById('modalSubtitle').textContent = proj['ID'];
+  document.getElementById('btnSalvar').innerHTML = `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><polyline points="20 6 9 17 4 12"/></svg>
+    Salvar alterações`;
+  clearForm();
+
+  document.getElementById('fNome').value       = proj['Nome do Projeto'] || '';
+  document.getElementById('fResponsavel').value= proj['Responsável'] || '';
+  document.getElementById('fStatus').value     = proj['Status'] || '';
+  document.getElementById('fPrioridade').value = proj['Prioridade'] || '';
+  document.getElementById('fDescricao').value  = proj['Descrição'] || '';
+
+  const di = parseDate(proj['Data de Início']);
+  const de = parseDate(proj['Data de Entrega']);
+  if (di) document.getElementById('fInicio').value  = toInputDate(di);
+  if (de) document.getElementById('fEntrega').value = toInputDate(de);
+
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+function clearForm() {
+  ['fNome','fResponsavel','fInicio','fEntrega','fDescricao'].forEach(id => {
+    document.getElementById(id).value = '';
+    document.getElementById(id).classList.remove('error');
+  });
+  ['fStatus','fPrioridade'].forEach(id => {
+    document.getElementById(id).value = '';
+    document.getElementById(id).classList.remove('error');
+  });
+  document.querySelectorAll('.error-msg').forEach(e => e.classList.remove('visible'));
+}
+
+function toInputDate(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth()+1).padStart(2,'0');
+  const day = String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${day}`;
+}
+
+function formatToSheet(dateInput) {
+  if (!dateInput) return '';
+  const [y,m,d] = dateInput.split('-');
+  return `${d}/${m}/${y}`;
+}
+
+function validate() {
+  const fields = [
+    { id: 'fNome',       errId: 'err-fNome' },
+    { id: 'fResponsavel',errId: 'err-fResponsavel' },
+    { id: 'fInicio',     errId: 'err-fInicio' },
+    { id: 'fEntrega',    errId: 'err-fEntrega' },
+    { id: 'fStatus',     errId: 'err-fStatus' },
+    { id: 'fPrioridade', errId: 'err-fPrioridade' }
+  ];
+  let ok = true;
+  fields.forEach(({ id, errId }) => {
+    const el = document.getElementById(id);
+    const err = document.getElementById(errId);
+    if (!el.value.trim()) {
+      el.classList.add('error');
+      err.classList.add('visible');
+      ok = false;
+    } else {
+      el.classList.remove('error');
+      err.classList.remove('visible');
+    }
+  });
+  return ok;
+}
+
+async function saveProject() {
+  if (!validate()) return;
+
+  const btn = document.getElementById('btnSalvar');
+  btn.disabled = true;
+  btn.innerHTML = `<span class="spinner" style="width:13px;height:13px;border-width:2px;margin-right:6px;"></span> Salvando...`;
+
+  const dados = {
+    'Nome do Projeto': document.getElementById('fNome').value.trim(),
+    'Responsável':     document.getElementById('fResponsavel').value.trim(),
+    'Data de Início':  formatToSheet(document.getElementById('fInicio').value),
+    'Data de Entrega': formatToSheet(document.getElementById('fEntrega').value),
+    'Status':          document.getElementById('fStatus').value,
+    'Prioridade':      document.getElementById('fPrioridade').value,
+    'Descrição':       document.getElementById('fDescricao').value.trim()
+  };
+
+  try {
+    if (editingId) {
+      dados['ID'] = editingId;
+      await api({ acao: 'editar', dados });
+      showToast('Projeto atualizado com sucesso!', 'success');
+    } else {
+      await api({ acao: 'criar', dados });
+      showToast('Projeto cadastrado com sucesso!', 'success');
+    }
+    closeModal();
+    await loadData();
+  } catch {
+    showToast('Erro ao salvar. Tente novamente.', 'error');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><polyline points="20 6 9 17 4 12"/></svg> Salvar projeto`;
+  }
+}
+
+// ══════════════════════════════════════════════════════════
+//  DELETE
+// ══════════════════════════════════════════════════════════
+function openConfirmDelete(id) {
+  deleteTargetId = id;
+  const proj = allProjects.find(p => p['ID'] === id);
+  const msg = proj
+    ? `O projeto "${proj['Nome do Projeto']}" será removido permanentemente.`
+    : 'Esta ação não pode ser desfeita.';
+  document.getElementById('confirmMsg').textContent = msg;
+  document.getElementById('confirmOverlay').classList.add('open');
+}
+
+function closeConfirm() {
+  document.getElementById('confirmOverlay').classList.remove('open');
+  deleteTargetId = null;
+}
+
+async function confirmDelete() {
+  if (!deleteTargetId) return;
+  const btn = document.getElementById('btnConfirmDelete');
+  btn.disabled = true;
+  btn.textContent = 'Excluindo...';
+  try {
+    await api({ acao: 'excluir', id: deleteTargetId });
+    showToast('Projeto excluído.', 'info');
+    closeConfirm();
+    await loadData();
+  } catch {
+    showToast('Erro ao excluir. Tente novamente.', 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Excluir';
+  }
+}
+
+// ══════════════════════════════════════════════════════════
+//  ANALYTICS
+// ══════════════════════════════════════════════════════════
+function renderAnalytics() {
+  const total      = allProjects.length;
+  const concluidos = allProjects.filter(p => p['Status'] === 'Concluído').length;
+  const atrasados  = allProjects.filter(p => p['Status'] === 'Atrasado').length;
+  const alta       = allProjects.filter(p => p['Prioridade'] === 'Alta').length;
+  const taxa       = total ? Math.round((concluidos / total) * 100) : 0;
+
+  document.getElementById('a-kpi-total').textContent    = total;
+  document.getElementById('a-kpi-taxa').textContent     = taxa + '%';
+  document.getElementById('a-kpi-atrasados').textContent= atrasados;
+  document.getElementById('a-kpi-alta').textContent     = alta;
+
+  // Status chart
+  const statusData = [
+    { label: 'Não iniciado', key: 'Não iniciado', color: 'purple' },
+    { label: 'Em andamento',  key: 'Em andamento',  color: 'blue' },
+    { label: 'Em revisão',    key: 'Em revisão',    color: 'amber' },
+    { label: 'Concluído',     key: 'Concluído',     color: 'green' },
+    { label: 'Atrasado',      key: 'Atrasado',      color: 'red' }
+  ];
+
+  const maxCount = Math.max(1, ...statusData.map(s => allProjects.filter(p => p['Status'] === s.key).length));
+  document.getElementById('statusChart').innerHTML = statusData.map(s => {
+    const count = allProjects.filter(p => p['Status'] === s.key).length;
+    const pct   = Math.round((count / maxCount) * 100);
+    return `<div class="bar-item">
+      <div class="bar-label-row"><span>${s.label}</span><span><strong>${count}</strong></span></div>
+      <div class="bar-track"><div class="bar-fill ${s.color}" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join('');
+
+  // Priority chart
+  const prioData = [
+    { label: 'Alta',  key: 'Alta',  color: 'red' },
+    { label: 'Média', key: 'Média', color: 'amber' },
+    { label: 'Baixa', key: 'Baixa', color: 'green' }
+  ];
+  const maxPrio = Math.max(1, ...prioData.map(s => allProjects.filter(p => p['Prioridade'] === s.key).length));
+  document.getElementById('priorityChart').innerHTML = prioData.map(s => {
+    const count = allProjects.filter(p => p['Prioridade'] === s.key).length;
+    const pct   = Math.round((count / maxPrio) * 100);
+    return `<div class="bar-item">
+      <div class="bar-label-row"><span>${s.label}</span><span><strong>${count}</strong></span></div>
+      <div class="bar-track"><div class="bar-fill ${s.color}" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join('');
+
+  // Overdue list
+  const overdueList = document.getElementById('overdueList');
+  const overdue = allProjects.filter(p => p['Status'] === 'Atrasado');
+  if (!overdue.length) {
+    overdueList.innerHTML = `<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:13px;">
+      ✓ Nenhum projeto atrasado no momento
+    </div>`;
+    return;
+  }
+  overdueList.innerHTML = overdue.map(p => {
+    const days = daysOverdue(p);
+    return `<div class="overdue-item">
+      <div class="overdue-item-left">
+        <div class="overdue-item-name">${esc(p['Nome do Projeto'])}</div>
+        <div class="overdue-item-resp">${esc(p['Responsável'])} · Entrega: ${formatDate(p['Data de Entrega'])}</div>
+      </div>
+      <div class="overdue-days">${days}d atrasado</div>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════════════════════
+//  TOAST
+// ══════════════════════════════════════════════════════════
+function showToast(msg, type = 'info') {
+  const container = document.getElementById('toastContainer');
+  const icons = {
+    success: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>`,
+    error:   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`,
+    info:    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`
+  };
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.innerHTML = (icons[type] || icons.info) + `<span>${msg}</span>`;
+  container.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateX(20px)';
+    el.style.transition = 'all 0.3s ease';
+    setTimeout(() => el.remove(), 300);
+  }, 3500);
+}
+
+// ══════════════════════════════════════════════════════════
+//  UTILS
+// ══════════════════════════════════════════════════════════
+function esc(str) {
+  return String(str || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// Close modal on overlay click
+document.getElementById('modalOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+document.getElementById('confirmOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeConfirm();
+});
+
+// Keyboard ESC
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); closeConfirm(); }
+});
+</script>
+</body>
+</html>
